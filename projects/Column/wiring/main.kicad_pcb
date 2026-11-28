@@ -387,7 +387,7 @@
 				)
 			)
 		)
-		(property "Value" "Pololu_A4988"
+		(property "Value" "U**"
 			(at 7.601349 8.906285 0)
 			(layer "F.Fab")
 			(uuid "27c21149-1f63-4677-82f7-e7d035781869")
@@ -423,14 +423,6 @@
 		(path "/80c15e2a-ef6c-47a8-b8a6-8272980413c1")
 		(sheetname "/")
 		(sheetfile "main.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2" "3" "4" "5" "6" "7" "8" "16" "15" "14" "13" "12" "11" "10"
-					"9"
-				)
-			)
-		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -770,15 +762,15 @@
 			(uuid "5b7c3e7b-585f-4d7c-83d1-b02c396f9eb6")
 		)
 		(embedded_fonts no)
-		(model "../../../../../home/azisi/Documents/SatNOGS/satnogs-rotator-controller/PCB/library/satnogs.3dshapes/Pololu_A4988_Headers.wrl"
+		(model "../../3d_models/a4988.step"
 			(offset
-				(xyz 6.349999905 -8.889999866 0)
+				(xyz 6.35 -8.89 4)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 90)
+				(xyz -90 -0 -180)
 			)
 		)
 	)
@@ -2827,7 +2819,7 @@
 				)
 			)
 		)
-		(property "Value" "Pololu_A4988"
+		(property "Value" "U**"
 			(at 7.601349 8.906285 0)
 			(layer "F.Fab")
 			(uuid "e05d35df-37a8-476e-ad22-a6298498c7cb")
@@ -2863,14 +2855,6 @@
 		(path "/e2537010-f5f7-402a-a9f4-27b43451aa87")
 		(sheetname "/")
 		(sheetfile "main.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2" "3" "4" "5" "6" "7" "8" "16" "15" "14" "13" "12" "11" "10"
-					"9"
-				)
-			)
-		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3210,15 +3194,15 @@
 			(uuid "c6b9a241-407f-4fc4-8a26-e6a4bba725fb")
 		)
 		(embedded_fonts no)
-		(model "../../../../../home/azisi/Documents/SatNOGS/satnogs-rotator-controller/PCB/library/satnogs.3dshapes/Pololu_A4988_Headers.wrl"
+		(model "../../3d_models/a4988.step"
 			(offset
-				(xyz 6.349999905 -8.889999866 0)
+				(xyz 6.35 -8.89 4)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 90)
+				(xyz -90 -0 -180)
 			)
 		)
 	)
@@ -4275,15 +4259,15 @@
 			(uuid "9fe0d83d-0ccb-47fe-89ef-fe7f87d1423a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/TerminalBlock.3dshapes/TerminalBlock_Xinya_XY308-2.54-6P_1x06_P2.54mm_Horizontal.step"
+		(model "${KIPRJMOD}/../../../kicad/3d_models/screw_terminal_2.54_6p.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 6.5 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -0 -0 -0)
 			)
 		)
 	)
@@ -5213,15 +5197,6 @@
 		(path "/dc744f39-3e6f-4001-98e0-f0c6550d2a74")
 		(sheetname "/")
 		(sheetfile "main.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "D0" "D1" "A7" "A6" "A5" "A4" "A3" "A2" "A1" "A0" "AREF" "VIN"
-					"5V" "3V3" "GND1" "GND2" "D2" "D3" "D4" "D5" "D6" "D7" "D8" "D9" "D10"
-					"D11" "D12" "D13" "RST1" "RST2"
-				)
-			)
-		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6091,6 +6066,17 @@
 			(uuid "b478dc56-e038-4791-b0dc-4de6cd314253")
 		)
 		(embedded_fonts no)
+		(model "../../3d_models/arduino_nano.step"
+			(offset
+				(xyz 0 21.5 4.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -90)
+			)
+		)
 	)
 	(footprint "TerminalBlock:TerminalBlock_Xinya_XY308-2.54-2P_1x02_P2.54mm_Horizontal"
 		(layer "F.Cu")
@@ -6446,15 +6432,15 @@
 			(uuid "1ad6b665-2a5b-4de3-870f-320cb86a3649")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/TerminalBlock.3dshapes/TerminalBlock_Xinya_XY308-2.54-2P_1x02_P2.54mm_Horizontal.step"
+		(model "${KIPRJMOD}/../../../kicad/3d_models/screw_terminal_2.54_2p.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 1.5 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -0 -0 -0)
 			)
 		)
 	)
