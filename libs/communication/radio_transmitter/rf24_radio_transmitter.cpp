@@ -48,7 +48,7 @@ void RF24RadioTransmitter::setup(bool read) {
   Serial.println("[RF24] Init success");
   
   // Set channel explicitly to match transmitter
-  radio.setChannel(76);
+  radio.setChannel(74);
   radio.setDataRate(RF24_1MBPS);
   radio.setPayloadSize(32);
   radio.setCRCLength(RF24_CRC_16);

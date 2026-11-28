@@ -7,9 +7,19 @@ constexpr int MIN_DELAY_US = 1200;
 constexpr int RAMP_STEP_US = 80;
 }
 
-MotorDriverA4988::MotorDriverA4988(uint8_t stepPin, uint8_t dirPin) : stepPin(stepPin), dirPin(dirPin) {
+MotorDriverA4988::MotorDriverA4988(uint8_t stepPin, uint8_t dirPin, float delayMultiplier)
+    : stepPin(stepPin), dirPin(dirPin), delayMultiplier(delayMultiplier) {
   pinMode(stepPin, OUTPUT);
   pinMode(dirPin, OUTPUT);
+  currentDelayUs = baseDelayUs();
+}
+
+int MotorDriverA4988::baseDelayUs() {
+  return (int)(BASE_DELAY_US * delayMultiplier);
+}
+
+int MotorDriverA4988::minDelayUs() {
+  return (int)(MIN_DELAY_US * delayMultiplier);
 }
 
 void MotorDriverA4988::setDirection(uint8_t direction) {
@@ -25,7 +35,7 @@ void MotorDriverA4988::setDirection(uint8_t direction) {
 
   // Re-ramp after reversing to avoid instant high-speed direction changes.
   if (directionChanged) {
-    currentDelayUs = BASE_DELAY_US;
+    currentDelayUs = baseDelayUs();
   }
 }
 
@@ -52,9 +62,9 @@ int MotorDriverA4988::getSpeed() {
 
 int MotorDriverA4988::getDelay() {
   // Higher speed mode means lower target delay between STEP pulses.
-  int targetDelayUs = BASE_DELAY_US / speed;
-  if (targetDelayUs < MIN_DELAY_US) {
-    targetDelayUs = MIN_DELAY_US;
+  int targetDelayUs = baseDelayUs() / speed;
+  if (targetDelayUs < minDelayUs()) {
+    targetDelayUs = minDelayUs();
   }
 
   // Gradually move toward target delay to provide a basic acceleration ramp.
@@ -80,13 +90,13 @@ bool MotorDriverA4988::isRunning() {
 void MotorDriverA4988::setIsRunning(bool running) {
     is_running = running;
     if (!running) {
-      currentDelayUs = BASE_DELAY_US;
+      currentDelayUs = baseDelayUs();
     }
 }
 
 void MotorDriverA4988::pulse() {
     if (!is_running) {
-        return;  // Don't pulse if the motor isn't running
+        return;    
     }
 
     // Create a complete STEP pulse on each timer tick.

@@ -20,6 +20,8 @@ public:
   void handleMessageReceived(const char* message) override;
 
 private:
+  static const int INVALID_STAGE = 99;
+
   int parseMessage(const char* message);
   
   MotorDriverA4988& motor;  

@@ -5,8 +5,8 @@
 
 class MotorDriverA4988 : public StepperMotorDriver {
   public:
-    MotorDriverA4988(uint8_t stepPin, uint8_t dirPin);
-    
+    MotorDriverA4988(uint8_t stepPin, uint8_t dirPin, float delayMultiplier = 1.0f);
+
     void setDirection(uint8_t direction) override;
     uint8_t getDirection() override;
 
@@ -29,11 +29,15 @@ class MotorDriverA4988 : public StepperMotorDriver {
     ~MotorDriverA4988() override {}
 
   private:
+    int baseDelayUs();
+    int minDelayUs();
+
     uint8_t stepPin;
     uint8_t dirPin;
     uint8_t lastStepVoltage = LOW;
     int speed = 1;
     int currentDelayUs = 3600;
+    float delayMultiplier = 1.0f;
     bool is_running = false;
     uint8_t direction = UP;
 };

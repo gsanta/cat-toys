@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "Cat_Toy_Parts") (type "KiCad") (uri "../../../kicad/symbols/cat_toy_parts.kicad_sym") (options "") (descr ""))
+)
