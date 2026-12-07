@@ -15,3 +15,4 @@ lib
 fp-info-cache
 *.gbrjob
 *.kicad_prl
+.DS_Store
